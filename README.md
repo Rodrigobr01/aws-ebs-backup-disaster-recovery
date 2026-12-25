@@ -41,18 +41,11 @@ Os testes Terraform usam provider simulado, sem credenciais AWS. O script PowerS
 
 Por padrão `deploy=false`. Para implantar, exige-se autorização prévia de custos e confirmação explícita no Terraform e nos scripts. A arquitetura moderniza o laboratório: AL2023, gp3, ext4, criptografia, IMDSv2, SSM sem SSH de entrada. O original usou AL2, gp2 e ext3. A instância usa IPv4 público somente para saída HTTPS (pode gerar cobrança). Sem NAT gateway, Fast Snapshot Restore, alarmes com notificações ou endpoints privados pagos. Não é uma solução de DR multi-região ou produção.
 
-## Publicação
-
-O repositório está preparado para GitHub, mas não foi enviado. Após criar o repositório vazio `Rodrigobr01/aws-ebs-backup-disaster-recovery` no GitHub, sem README inicial:
+## Repositório publicado
 
 ```bash
-git init -b main
-git add .
-git commit -m "Release v1.0.0: academic EBS backup and recovery"
-git tag -a v1.0.0 -m "Academic release v1.0.0"
-git remote add origin https://github.com/Rodrigobr01/aws-ebs-backup-disaster-recovery.git
-git push -u origin main
-git push origin v1.0.0
+git clone https://github.com/Rodrigobr01/aws-ebs-backup-disaster-recovery.git
+cd aws-ebs-backup-disaster-recovery
 ```
 
-Crie uma Release do GitHub a partir da tag e inclua notas de CHANGELOG. Se já existir um repositório, revise antes de enviar; não force push. Não publique arquivos de credenciais, tfstate, IDs reais nem informações da conta. Licença MIT como escolha para portfólio aberto; revise antes da publicação.
+Versão acadêmica v1.0.0. Não publique credenciais, tfstate ou dados de conta. Licença MIT.

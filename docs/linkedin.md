@@ -8,6 +8,6 @@ A partir dessa experiência, desenvolvi o projeto acadêmico **AWS EBS Backup & 
 
 O projeto reforça meus estudos de infraestrutura Cloud, segurança, automação e continuidade de serviços. O laboratório original foi validado na AWS; a infraestrutura complementar está preparada para implantação controlada, mediante autorização de custos.
 
-Repositório: [inserir link após publicação no GitHub]
+Repositório: https://github.com/Rodrigobr01/aws-ebs-backup-disaster-recovery
 
 #AWS #CloudComputing #Terraform #DevOps #Linux #DisasterRecovery #InfrastructureAsCode
