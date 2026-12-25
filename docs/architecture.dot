@@ -1,0 +1,32 @@
+digraph Architecture {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.65, fontname="DejaVu Sans", label="AWS EBS Backup & Disaster Recovery | v1.0.0", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#64748b", fillcolor="#f1f5f9", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#475569", arrowsize=0.7];
+  operator [label="Windows / Git Bash\nAWS CLI + Terraform", fillcolor="#dbeafe"];
+  ci [label="GitHub Actions\nOffline tests only", fillcolor="#dbeafe"];
+  snapshot [label="EBS Snapshot\nPoint-in-time backup", fillcolor="#dcfce7"];
+  ssm [label="AWS Systems Manager\nIAM role", fillcolor="#fef3c7"];
+  cw [label="CloudWatch\nStatusCheckFailed", fillcolor="#fef3c7"];
+  subgraph cluster_aws {
+    label="AWS Region: us-west-2";
+    color="#94a3b8"; style="rounded";
+    subgraph cluster_vpc {
+      label="Availability Zone us-west-2a (EC2 in VPC public subnet)";
+      color="#8db2de"; style="rounded";
+      ec2 [label="EC2 t3.micro\nAL2023 / IMDSv2\nNo inbound ports", fillcolor="#ffedd5"];
+      root [label="Encrypted root\n8 GiB gp3",fillcolor="#e2e8f0"];
+      data [label="Encrypted source\n1 GiB gp3 / ext4",fillcolor="#dcfce7"];
+      restored [label="Encrypted restored volume\nRead-only mount + SHA-256",fillcolor="#dcfce7"];
+      ec2 -> root [label="root"];
+      ec2 -> data [label="attach"];
+      ec2 -> restored [label="attach / verify",style=dashed];
+    }
+  }
+  operator -> ssm [label="session"];
+  ssm -> ec2 [label="HTTPS"];
+  operator -> snapshot [label="backup / restore"];
+  data -> snapshot [label="snapshot",color="#15803d"];
+  snapshot -> restored [label="restore",color="#15803d"];
+  ec2 -> cw [label="health"];
+  ci -> operator [label="validation",style=dotted];
+}

@@ -1,0 +1,26 @@
+test_backup (test_scripts.Scripts.test_backup) ... ok
+test_backup_dry_run (test_scripts.Scripts.test_backup_dry_run) ... ok
+test_cost (test_scripts.Scripts.test_cost) ... ok
+test_cost_negative (test_scripts.Scripts.test_cost_negative) ... ok
+test_invalid_id (test_scripts.Scripts.test_invalid_id) ... ok
+test_invalid_mode (test_scripts.Scripts.test_invalid_mode) ... ok
+test_invalid_zone (test_scripts.Scripts.test_invalid_zone) ... ok
+test_no_approval (test_scripts.Scripts.test_no_approval) ... ok
+test_no_quiesce (test_scripts.Scripts.test_no_quiesce) ... ok
+test_restore (test_scripts.Scripts.test_restore) ... ok
+test_restore_dry_run (test_scripts.Scripts.test_restore_dry_run) ... ok
+test_restore_no_approval (test_scripts.Scripts.test_restore_no_approval) ... ok
+test_restore_pending (test_scripts.Scripts.test_restore_pending) ... ok
+test_tag_rejected (test_scripts.Scripts.test_tag_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.063s
+
+OK
+
+Shell syntax: passed (all .sh)
+IAM example: JSON parsing passed (not AWS IAM policy evaluation)
+CI YAML: parsed successfully (not executed)
+Terraform: binary/provider unavailable locally; terraform validate and mock tests not executed.
+AWS: no live calls or provisioning.
+Windows: compatibility instructions provided; no Windows runtime verification.
