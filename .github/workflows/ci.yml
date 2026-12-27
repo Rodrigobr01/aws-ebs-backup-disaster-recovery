@@ -17,6 +17,16 @@ jobs:
         run: bash -n scripts/common.sh && for f in scripts/*.sh; do bash -n "$f"; done
       - name: Offline unit tests
         run: python -m unittest discover -s tests -v
+      - name: Generate six offline recovery reports
+        run: |
+          for scenario in success corruption missing-file rto-breach rpo-breach restore-failure; do
+            python scripts/recovery_drill.py demo --scenario "$scenario" --output "reports/$scenario" || exit 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-drill-simulations
+          path: reports/*/recovery-report.*
+          if-no-files-found: error
       - name: Initialize provider
         working-directory: infra
         run: terraform init -backend=false

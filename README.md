@@ -1,4 +1,4 @@
-# AWS EBS Backup & Disaster Recovery | v1.0.0
+# AWS EBS Backup & Disaster Recovery | v1.1.0
 
 Projeto acadêmico de Rodrigo Pereira Brizola. | [English](docs/README.en.md)
 
@@ -29,6 +29,19 @@ terraform test
 
 Os testes Terraform usam provider simulado, sem credenciais AWS. O script PowerShell `scripts/test-local.ps1` também executa as verificações, desde que Bash, Python e Terraform estejam disponíveis no PATH. Git Bash ou WSL é preferível. Não execute `terraform apply` para estudar.
 
+## v1.1.0 — recuperação mensurável
+
+- Registro de marcos UTC de restauração, disponibilidade, associação e verificação.
+- RTO observado, idade do ponto de recuperação (RPO), duração técnica e comparação com objetivos configuráveis.
+- Relatórios JSON/CSV e seis cenários offline: sucesso, corrupção, arquivo ausente, violação RTO/RPO e falha de restauração.
+- Modo real opcional com guardas de custo e verificação do volume montado somente leitura. Os exemplos são simulados, **não são medições AWS reais**.
+
+```bash
+python scripts/recovery_drill.py demo --scenario success --output reports/success
+```
+
+[Guia detalhado das métricas, exemplos, limites e execução real opcional](docs/recovery-metrics.md).
+
 ## Conteúdo
 
 - `infra/`: módulos network, compute, storage, monitoring, variáveis e testes IaC.
@@ -48,4 +61,4 @@ git clone https://github.com/Rodrigobr01/aws-ebs-backup-disaster-recovery.git
 cd aws-ebs-backup-disaster-recovery
 ```
 
-Versão acadêmica v1.0.0. Não publique credenciais, tfstate ou dados de conta. Licença MIT.
+Versão acadêmica v1.1.0. Não publique credenciais, tfstate ou dados de conta. Licença MIT.

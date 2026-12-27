@@ -10,3 +10,6 @@
 6. Unmount both data filesystems. Detach and delete only the restored volume and snapshot created by scripts after verifying tags and IDs. Terraform does not track them. Review and run terraform destroy with the original state and variables. Check EC2, EBS, snapshots, IAM, VPC, alarms and subsequent billing. A stopped instance can still leave chargeable resources.
 
 See [Portuguese procedure](runbook.pt.md) for expanded command examples.
+
+## 7. Automated measurement v1.1.0
+See the [recovery metrics guide](recovery-metrics.md) for recorded failure/recovery point, targets, restore milestones, volume identity and SHA-256 verification. Simulation times are not real AWS measurements.

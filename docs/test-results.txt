@@ -24,3 +24,10 @@ CI YAML: parsed successfully (not executed)
 Terraform: binary/provider unavailable locally; terraform validate and mock tests not executed.
 AWS: no live calls or provisioning.
 Windows: compatibility instructions provided; no Windows runtime verification.
+
+--- v1.1.0 — 2026-12-27 ---
+Local validation: 36 Python unittest tests passed (14 existing + 22 recovery metrics tests).
+Shell syntax: all existing Bash scripts passed bash -n.
+Six scenario reports: deterministic simulated timing; SHA-256 on temporary local files.
+Terraform CLI unavailable locally; workflow retains init, validate and mock-provider tests.
+No AWS resources created and no live recovery timings measured.

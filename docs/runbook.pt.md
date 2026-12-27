@@ -34,3 +34,6 @@ Substitua HASH_ORIGINAL pelo SHA-256 anotado. O uso de ro,noload é apropriado p
 Console CloudWatch > Alarms: verifique o alarme StatusCheckFailed da instância. Não há SNS nem entrega de notificações; este é um indicador de saúde EC2, não prova de integridade de backup. O sucesso de backup é validado pelo waiter e o da recuperação pelo hash.
 ## 6. Limpeza obrigatória
 Desmonte /mnt/data-store2 e /mnt/data-store na instância. No console, desassocie e exclua o volume restaurado (criado pelo script), exclua o snapshot acadêmico (criado pelo script). Confirme IDs e tags. Não exclua dados de outros projetos. Rode `terraform destroy` em infra com o mesmo state/variáveis; revise a lista antes de confirmar. Verifique console de EC2, volumes, snapshots, alarmes, VPC e IAM e o relatório de custos posterior. Parar EC2 não elimina custos de volumes/snapshots. No VocLabs encerre o ambiente conforme as regras.
+
+## 7. Medição automatizada v1.1.0
+Use o [guia de métricas](recovery-metrics.md): registre o ponto consistente, a falha e os objetivos, automatize o registro de início e disponibilidade, confirme associação e valide o volume restaurado e SHA-256. Os tempos de simulação não representam AWS real.

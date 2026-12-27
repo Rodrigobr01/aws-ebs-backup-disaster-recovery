@@ -8,3 +8,6 @@ crash.log
 __pycache__/
 *.pyc
 .env
+
+# Generated recovery evidence may contain private state
+reports/
