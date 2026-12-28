@@ -1,3 +1,8 @@
+# v1.2.0 — 2026-12-27
+
+- Real local file recovery timings, SHA-256, history, dashboard and controlled failure alerts.
+- Eight new tests and weekly local recovery CI; no cloud provisioning.
+
 # Changelog
 ## v1.1.0 — 2026-12-27
 - Added staged recovery drill, configurable RTO/RPO objectives, SHA-256 verification and JSON/CSV reports.

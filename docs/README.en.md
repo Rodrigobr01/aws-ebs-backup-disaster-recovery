@@ -21,3 +21,6 @@ Read the [recovery runbook](runbook.en.md), [security model](security.md), [cost
 
 ## v1.1.0: measurable recovery
 Record UTC recovery milestones, observed RTO, recovery-point age (RPO), SHA-256 integrity and JSON/CSV reports. Run six offline scenarios with clearly labeled simulated timings; no live AWS benchmark was performed. See [recovery metrics](recovery-metrics.md).
+
+## v1.2.0
+Run `python scripts/local_recovery.py --scenario all` for real local copy timings, immutable JSON history and HTML dashboard. The deliberate failures are test cases, not cloud incidents. Weekly CI runs the local drill.

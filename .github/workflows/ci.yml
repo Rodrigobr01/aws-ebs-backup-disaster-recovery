@@ -1,5 +1,10 @@
 name: Offline validation
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * 1'
 permissions:
   contents: read
 jobs:
@@ -26,6 +31,15 @@ jobs:
         with:
           name: recovery-drill-simulations
           path: reports/*/recovery-report.*
+          if-no-files-found: error
+      - name: Measured local recovery and dashboard
+        run: python scripts/local_recovery.py --scenario all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-local-recovery
+          path: |
+            reports/local-history/*.json
+            reports/local-dashboard.html
           if-no-files-found: error
       - name: Initialize provider
         working-directory: infra

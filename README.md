@@ -1,4 +1,4 @@
-# AWS EBS Backup & Disaster Recovery | v1.1.0
+# AWS EBS Backup & Disaster Recovery | v1.2.0
 
 Projeto acadêmico de Rodrigo Pereira Brizola. | [English](docs/README.en.md)
 
@@ -42,6 +42,12 @@ python scripts/recovery_drill.py demo --scenario success --output reports/succes
 
 [Guia detalhado das métricas, exemplos, limites e execução real opcional](docs/recovery-metrics.md).
 
+## v1.2.0 — recuperação local medida
+```bash
+python scripts/local_recovery.py --scenario all
+```
+O ensaio cria arquivos temporários próprios, copia backup e restaura bytes, medindo RTO e idade do ponto de recuperação com relógio monotônico. Nenhum comando AWS é chamado. Cinco cenários controlados: sucesso, corrupção, arquivo ausente, falha do backup e falha de restauração. Histórico em JSON e dashboard HTML gerado em `reports/local-dashboard.html`; alertas locais aparecem para integridade, falha ou objetivos violados. O job semanal em GitHub Actions repete o ensaio local (sem deploy ou infraestrutura paga). Não confundir tempos de cópia local com EBS real.
+
 ## Conteúdo
 
 - `infra/`: módulos network, compute, storage, monitoring, variáveis e testes IaC.
@@ -61,4 +67,4 @@ git clone https://github.com/Rodrigobr01/aws-ebs-backup-disaster-recovery.git
 cd aws-ebs-backup-disaster-recovery
 ```
 
-Versão acadêmica v1.1.0. Não publique credenciais, tfstate ou dados de conta. Licença MIT.
+Versão acadêmica v1.2.0. Não publique credenciais, tfstate ou dados de conta. Licença MIT.
